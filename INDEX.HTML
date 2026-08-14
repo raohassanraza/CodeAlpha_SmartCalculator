@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="description"
+    content="A modern and responsive calculator developed by Hassan Raza."
+  >
+
+  <title>SMART Calculate | Professional Calculator</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Font Awesome Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  >
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Decorative Background -->
+  <div class="background-effects" aria-hidden="true">
+    <div class="gradient-orb orb-one"></div>
+    <div class="gradient-orb orb-two"></div>
+    <div class="gradient-orb orb-three"></div>
+    <div class="grid-pattern"></div>
+  </div>
+
+  <main class="app-container">
+
+    <!-- Top Header -->
+    <header class="top-header">
+
+      <a href="#" class="brand" aria-label="NovaCalc Home">
+        <span class="brand-icon">
+          <i class="fa-solid fa-calculator"></i>
+        </span>
+
+        <span class="brand-text">
+          <strong>NovaCalc</strong>
+          <small>Smart Calculator</small>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="theme-toggle"
+        id="themeToggle"
+        aria-label="Change theme"
+        title="Change theme"
+      >
+        <i class="fa-regular fa-moon" id="themeIcon"></i>
+      </button>
+
+    </header>
+
+    <section class="workspace">
+
+      <!-- Calculator -->
+      <article class="calculator-card">
+
+        <div class="calculator-heading">
+          <div>
+            <span class="status">
+              <span class="status-dot"></span>
+              Ready to calculate
+            </span>
+
+            <h1>Calculator</h1>
+          </div>
+
+          <button
+            type="button"
+            class="history-mobile-button"
+            id="historyMobileButton"
+            aria-label="Open calculation history"
+            title="Calculation history"
+          >
+            <i class="fa-solid fa-clock-rotate-left"></i>
+          </button>
+        </div>
+
+        <!-- Calculator Display -->
+        <section class="calculator-display" aria-live="polite">
+
+          <div class="display-toolbar">
+
+            <span class="display-label">
+              <i class="fa-solid fa-bolt"></i>
+              Live calculation
+            </span>
+
+            <button
+              type="button"
+              class="copy-button"
+              id="copyResultButton"
+              aria-label="Copy result"
+              title="Copy result"
+            >
+              <i class="fa-regular fa-copy"></i>
+              <span>Copy</span>
+            </button>
+
+          </div>
+
+          <div
+            class="previous-operation"
+            id="previousOperation"
+          >
+            Start calculating
+          </div>
+
+          <div
+            class="current-operation"
+            id="currentOperation"
+          >
+            0
+          </div>
+
+        </section>
+
+        <!-- Calculator Buttons -->
+        <section
+          class="calculator-buttons"
+          aria-label="Calculator controls"
+        >
+
+          <button
+            type="button"
+            class="calculator-button utility-button"
+            data-action="clear"
+            aria-label="Clear everything"
+          >
+            AC
+          </button>
+
+          <button
+            type="button"
+            class="calculator-button utility-button"
+            data-action="delete"
+            aria-label="Delete last character"
+          >
+            <i class="fa-solid fa-delete-left"></i>
+          </button>
+
+          <button
+            type="button"
+            class="calculator-button utility-button"
+            data-action="percentage"
+            aria-label="Percentage"
+          >
+            %
+          </button>
+
+          <button
+            type="button"
+            class="calculator-button operator-button"
+            data-value="/"
+            aria-label="Divide"
+          >
+            <i class="fa-solid fa-divide"></i>
+          </button>
+
+          <button
+            type="button"
+            class="calculator-button number-button"
+            data-value="7"
+          >
+            7
+          </button>
+
+          <button
+            type="button"
+            class="calculator-button number-button"
+            data-value="8"
+          >
+            8
+          </button>
+
+          <button
+            type="button"
+            class="calculator-button number-button"
+            data-value="9"
+          >
+            9
+          </button>
+
+          <button
+            type="button"
+            class="calculator-button operator-button"
+            data-value="*"
+            aria-label="Multiply"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+
+          <button
+            type="button"
+            class="calculator-button number-button"
+            data-value="4"
+          >
+            4
+          </button>
+
+          <button
+            type="button"
+            class="calculator-button number-button"
+            data-value="5"
+          >
+            5
+          </button>
+
+          <button
+            type="button"
+            class="calculator-button number-button"
+            data-value="6"
+          >
+            6
+          </button>
+
+          <button
+            type="button"
+            class="calculator-button operator-button"
+            data-value="-"
+            aria-label="Subtract"
+          >
+            <i class="fa-solid fa-minus"></i>
+          </button>
+
+          <button
+            type="button"
+            class="calculator-button number-button"
+            data-value="1"
+          >
+            1
+          </button>
+
+          <button
+            type="button"
+            class="calculator-button number-button"
+            data-value="2"
+          >
+            2
+          </button>
+
+          <button
+            type="button"
+            class="calculator-button number-button"
+            data-value="3"
+          >
+            3
+          </button>
+
+          <button
+            type="button"
+            class="calculator-button operator-button"
+            data-value="+"
+            aria-label="Add"
+          >
+            <i class="fa-solid fa-plus"></i>
+          </button>
+
+          <button
+            type="button"
+            class="calculator-button utility-button"
+            data-action="toggle-sign"
+            aria-label="Change positive or negative sign"
+          >
+            +/−
+          </button>
+
+          <button
+            type="button"
+            class="calculator-button number-button"
+            data-value="0"
+          >
+            0
+          </button>
+
+          <button
+            type="button"
+            class="calculator-button number-button"
+            data-value="."
+            aria-label="Decimal point"
+          >
+            .
+          </button>
+
+          <button
+            type="button"
+            class="calculator-button equals-button"
+            data-action="calculate"
+            aria-label="Calculate result"
+          >
+            <i class="fa-solid fa-equals"></i>
+          </button>
+
+        </section>
+
+        <div class="keyboard-hint">
+          <i class="fa-regular fa-keyboard"></i>
+          <span>Keyboard input is supported</span>
+        </div>
+
+      </article>
+
+      <!-- History Panel -->
+      <aside class="history-panel" id="historyPanel">
+
+        <div class="history-header">
+
+          <div>
+            <span class="section-label">Your activity</span>
+            <h2>History</h2>
+          </div>
+
+          <button
+            type="button"
+            class="close-history-button"
+            id="closeHistoryButton"
+            aria-label="Close history"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+
+          <button
+            type="button"
+            class="clear-history-button"
+            id="clearHistoryButton"
+          >
+            Clear all
+          </button>
+
+        </div>
+
+        <div class="history-list" id="historyList">
+
+          <div class="empty-history" id="emptyHistory">
+            <span class="empty-history-icon">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+            </span>
+
+            <h3>No calculations yet</h3>
+
+            <p>
+              Your recent calculations will automatically appear here.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="history-footer">
+          <i class="fa-solid fa-shield-halved"></i>
+
+          <p>
+            Your history is stored privately in this browser.
+          </p>
+        </div>
+
+      </aside>
+
+    </section>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>
+        Designed and developed by
+        <strong>Hassan Raza</strong>
+      </p>
+
+      <span>
+        CodeAlpha Frontend Development Internship
+      </span>
+    </footer>
+
+  </main>
+
+  <!-- Toast Message -->
+  <div
+    class="toast-message"
+    id="toastMessage"
+    role="status"
+    aria-live="polite"
+  >
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastText">Result copied successfully</span>
+  </div>
+
+  <!-- Mobile Overlay -->
+  <div
+    class="history-overlay"
+    id="historyOverlay"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Custom JavaScript -->
+  <script src="script.js"></script>
+
+</body>
+</html>
